@@ -19,7 +19,7 @@ export class CollapseActorSheet extends foundry.appv1.sheets.ActorSheet {
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["collapse", "sheet", "actor"],
-      template: "systems/collapse/templates/actor-sheet.hbs",
+      template: "systems/collapse/templates/actor/actor-sheet.hbs",
       width: 600,
       height: 700
     });

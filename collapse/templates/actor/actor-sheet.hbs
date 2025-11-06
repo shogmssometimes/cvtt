@@ -1,0 +1,158 @@
+<form class="collapse-actor" autocomplete="off">
+  <header class="sheet-header flexrow">
+    <h1 class="actor-name flex1">
+      <input
+        name="name"
+        type="text"
+        value="{{actor.name}}"
+        placeholder="Name"
+      />
+    </h1>
+  </header>
+
+  <section class="sheet-body">
+
+    <!-- ================= VIP ================= -->
+    <h2>VIP</h2>
+    <ul class="vip-list">
+      <li>
+        <label>Vigor:</label>
+        <input name="system.vip.vigor" type="number" value="{{system.vip.vigor}}" step="1" />
+      </li>
+      <li>
+        <label>Inference:</label>
+        <input name="system.vip.inference" type="number" value="{{system.vip.inference}}" step="1" />
+      </li>
+      <li>
+        <label>Personality:</label>
+        <input name="system.vip.personality" type="number" value="{{system.vip.personality}}" step="1" />
+      </li>
+    </ul>
+
+    <!-- ============== DERIVED STATS ============== -->
+    <h2>Derived Stats</h2>
+    <ul class="derived-list">
+      <li>Life: <strong>{{system.derived.life}}</strong></li>
+      <li>Capacity: <strong>{{system.derived.capacity}}</strong></li>
+      <li>Initiative: <strong>{{system.derived.initiative}}</strong></li>
+    </ul>
+
+    <!-- ============== SKILLS ============== -->
+    <h2>Skills</h2>
+    {{> "systems/collapse/templates/partials/skills.hbs"}}
+
+    <!-- ============== HAND ============== -->
+    <h2>Hand</h2>
+    <ul>
+      <li>
+        <label>Hand Size:</label>
+        <input name="system.hand.size" type="number" value="{{system.hand.size}}" step="1" />
+      </li>
+    </ul>
+
+    <!-- ============== ROLE ============== -->
+    <h2>Role</h2>
+    <select name="system.role.key">
+      <option value="">-- Select Role --</option>
+      {{#each constants.roles as |role|}}
+        <option value="{{role.key}}" {{#if (eq role.key ../system.role.key)}}selected{{/if}}>
+          {{role.label}}
+        </option>
+      {{/each}}
+    </select>
+    <p class="role-desc">
+      {{#each constants.roles as |role|}}
+        {{#if (eq role.key ../system.role.key)}}{{role.desc}}{{/if}}
+      {{/each}}
+    </p>
+
+    <!-- ============== WARDROBE ============== -->
+    <h2>Wardrobe</h2>
+    <ul class="wardrobe-list">
+      <li>
+        <label>Quality:</label>
+        <select name="system.wardrobe.quality">
+          {{#each constants.wardrobeQualities as |quality|}}
+            <option value="{{quality}}" {{#if (eq quality ../system.wardrobe.quality)}}selected{{/if}}>
+              {{quality}}
+            </option>
+          {{/each}}
+        </select>
+      </li>
+      <li>
+        <label>Tag:</label>
+        <select name="system.wardrobe.tag">
+          {{#each constants.wardrobeTags as |tag|}}
+            <option value="{{tag}}" {{#if (eq tag ../system.wardrobe.tag)}}selected{{/if}}>
+              {{tag}}
+            </option>
+          {{/each}}
+        </select>
+      </li>
+    </ul>
+
+    <!-- ========================= COMBAT APPARATUS ========================= -->
+    <h2>Combat Apparatus (CA)</h2>
+    <ul class="ca-list">
+      <li>
+        <label>Name:</label>
+        <input
+          name="system.ca.name"
+          type="text"
+          value="{{system.ca.name}}"
+          placeholder="Weapon or Apparatus Name"
+        />
+      </li>
+
+      <li>
+        <label>Durability:</label>
+        <select name="system.ca.durability">
+          <option value="d4"  {{#if (eq "d4" system.ca.durability)}}selected{{/if}}>d4</option>
+          <option value="d6"  {{#if (eq "d6" system.ca.durability)}}selected{{/if}}>d6</option>
+          <option value="d8"  {{#if (eq "d8" system.ca.durability)}}selected{{/if}}>d8</option>
+          <option value="d10" {{#if (eq "d10" system.ca.durability)}}selected{{/if}}>d10</option>
+          <option value="d12" {{#if (eq "d12" system.ca.durability)}}selected{{/if}}>d12</option>
+          <option value="d20" {{#if (eq "d20" system.ca.durability)}}selected{{/if}}>d20</option>
+        </select>
+        <button type="button" class="roll-durability" title="Roll Durability">🎲</button>
+      </li>
+
+      <li>
+        <label>Mod:</label>
+        <select name="system.ca.mod">
+          <option value="">-- None --</option>
+        </select>
+      </li>
+
+      <li>
+        <label>Disabled:</label>
+        <input type="checkbox" name="system.ca.disabled" {{checked system.ca.disabled}} />
+      </li>
+    </ul>
+
+    <!-- ========================= RANGE PROFILE ========================= -->
+    <h3>Range Profile</h3>
+    <table class="collapse-range no-hover">
+      <thead>
+        <tr>
+          <th>Range</th>
+          <th>Attack Mod</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each system.ca.rangeProfile as |mod range|}}
+          <tr>
+            <td>{{range}}</td>
+            <td>
+              <select name="system.ca.rangeProfile.{{range}}">
+                <option value="0"  {{#if (eq 0 mod)}}selected{{/if}}>0</option>
+                <option value="-2" {{#if (eq -2 mod)}}selected{{/if}}>-2</option>
+                <option value="-4" {{#if (eq -4 mod)}}selected{{/if}}>-4</option>
+              </select>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+</form>

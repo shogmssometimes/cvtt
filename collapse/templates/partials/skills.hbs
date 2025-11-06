@@ -1,0 +1,50 @@
+{{!-- Collapse | Skills Partial (Tier 1: Track/UI only) --}}
+<section class="collapse-skills">
+  <header class="skills-header flexrow">
+    <h3>Skills</h3>
+    <div
+      class="skill-limit"
+      data-skill-softlimit-hint
+      title="You can prepare up to 6 skills per rest (soft limit)">
+      {{!-- Inline computed count --}}
+      {{#with (game.collapse.skills.getPreparedSkills actor) as |prepared|}}
+        Prepared: {{prepared.length}} / 6
+      {{/with}}
+    </div>
+  </header>
+
+  <table class="skills-table">
+    <thead>
+      <tr>
+        <th>Skill</th>
+        <th>Base</th>
+        <th>Wardrobe</th>
+        <th>Total</th>
+        <th>Prep</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{!-- Dynamically build skill rows directly from the Tier 1 helper --}}
+      {{#each (game.collapse.skills.prepareSkillView actor) as |row|}}
+        <tr
+          class="skill-row {{#if row.prepared}}is-prepared{{/if}} {{#if row.overflow}}is-overflow{{/if}}"
+          data-skill="{{row.key}}">
+          <td class="skill-label">{{row.label}}</td>
+          <td class="skill-base center">{{row.base}}</td>
+          <td class="skill-wardrobe center">{{row.wardrobe}}</td>
+          <td class="skill-total center">{{row.total}}</td>
+          <td class="skill-prep center">
+            <button
+              type="button"
+              class="skill-toggle {{#if row.prepared}}active{{/if}}"
+              data-skill-toggle
+              data-skill="{{row.key}}"
+              title="Toggle Prepared">
+              ★
+            </button>
+          </td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</section>

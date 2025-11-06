@@ -16,8 +16,14 @@ export class CollapseActor extends Actor {
     // ✅ Primary Attributes
     system.vip ??= { vigor: 0, inference: 0, personality: 0 };
 
-    // ✅ Skills
+    // ✅ Skills — Tier 1 tracking only
+    // Each slot = { label: "Skill Name", value: 0 }
     system.skills ??= initializeSkills();
+    system.skills.slots ??= [
+      { label: "Skill 1", value: 0 },
+      { label: "Skill 2", value: 0 },
+      { label: "Skill 3", value: 0 }
+    ];
 
     // ✅ Derived stats
     system.derived ??= { life: 0, capacity: 0, initiative: 0 };
@@ -35,8 +41,8 @@ export class CollapseActor extends Actor {
     system.ca ??= {
       name: "",
       rangeProfile: { MR: 0, CR: -2, FR: -4 },
-      durability: "d6",     // stored as string for dropdowns
-      mod: "",              // single blank dropdown for now
+      durability: "d6", // stored as string for dropdowns
+      mod: "",          // single blank dropdown for now
       disabled: false
     };
 

@@ -1,9 +1,19 @@
-// systems/collapse/scripts/sheets/actor-sheet.js
+// -----------------------------------------------------------------------------
+// Collapse | Actor Sheet  |  Foundry V13 build 350
+// Tier 1: UI + Basic Reactive Inputs
+// Tier 2 recalculation (skills-reactive.js) runs via hooks — not here.
+// -----------------------------------------------------------------------------
+
+import { prepareSkillView, getPreparedSkills } from "../systems/skills/skills.js";
+
 export default class CollapseActorSheet extends ActorSheet {
+  // ---------------------------------------------------------------------------
+  // Default Options
+  // ---------------------------------------------------------------------------
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["collapse", "sheet", "actor"],
-      template: "systems/collapse/templates/actor/actor-sheet.html",
+      template: "systems/collapse/templates/actor/actor-sheet.hbs",
       width: 720,
       height: 720,
       tabs: [
@@ -16,92 +26,114 @@ export default class CollapseActorSheet extends ActorSheet {
     });
   }
 
-  getData(options) {
-    const context = super.getData(options);
-    context.system = this.actor.system;
-    context.data = context.system;
+  // ---------------------------------------------------------------------------
+  // Data Preparation
+  // ---------------------------------------------------------------------------
+  async getData(options = {}) {
+    const context = await super.getData(options);
+    const actor = this.actor;
+
+    // Core system data
+    context.system = actor.system;
+
+    // Tier-1 Skills data
+    context.skillRows = prepareSkillView(actor);
+    context.preparedCount = getPreparedSkills(actor).length;
+
+    console.debug(`🧩 Collapse | Actor data prepared for ${actor.name}`);
     return context;
   }
 
+  // ---------------------------------------------------------------------------
+  // Listeners
+  // ---------------------------------------------------------------------------
   activateListeners(html) {
     super.activateListeners(html);
-    if (!html) return;
+    if (!this.isEditable) return;
+
+    // Normalize to native DOM element
+    const root = html instanceof jQuery ? html[0] : html;
 
     // ---------------- BASIC INPUT STUB ----------------
-    html.find("input, select, textarea").on("change", ev => {});
+    root.querySelectorAll("input, select, textarea").forEach(el => {
+      el.addEventListener("change", ev => ev.stopPropagation());
+    });
 
-    // ---------------- LUCKY 13 REACTIVE ----------------
-    const l13Skills = html.find(".l13-skill");
-    const l13Points = html.find(".l13-points");
-    const remainingField = html.find(".l13-remaining");
+    // ---------------- LUCKY 13 (Legacy Tier-1 UI) ----------------
+    const l13Skills = root.querySelectorAll(".l13-skill");
+    const l13Points = root.querySelectorAll(".l13-points");
+    const remainingField = root.querySelector(".l13-remaining");
 
-    function refreshLucky13() {
+    const refreshLucky13 = () => {
+      if (!remainingField) return;
+
+      // Sum all point inputs
       let total = 0;
-      l13Points.each((_, el) => (total += Number(el.value) || 0));
+      l13Points.forEach(el => (total += Number(el.value) || 0));
       const remaining = Math.max(13 - total, 0);
-      remainingField.val(remaining);
+      remainingField.value = remaining;
 
-      l13Points.each((_, el) => {
-        const $el = $(el);
-        if (remaining <= 0 && !$el.val()) $el.prop("disabled", true);
-        else $el.prop("disabled", false);
+      // Disable unused fields if over budget
+      l13Points.forEach(el => {
+        el.disabled = remaining <= 0 && !el.value;
       });
 
-      const chosen = l13Skills
-        .map((_, el) => $(el).val())
-        .get()
+      // Prevent duplicate skill assignments
+      const chosen = Array.from(l13Skills)
+        .map(el => el.value)
         .filter(Boolean);
 
-      l13Skills.each((_, el) => {
-        const val = $(el).val();
-        $(el)
-          .find("option")
-          .each((_, opt) => {
-            const skill = $(opt).attr("value");
-            if (!skill) return;
-            $(opt).prop("disabled", skill !== val && chosen.includes(skill));
-          });
+      l13Skills.forEach(sel => {
+        const current = sel.value;
+        sel.querySelectorAll("option").forEach(opt => {
+          const skill = opt.value;
+          if (!skill) return;
+          opt.disabled = skill !== current && chosen.includes(skill);
+        });
       });
-    }
+    };
 
-    l13Skills.on("change", refreshLucky13);
-    l13Points.on("input", refreshLucky13);
+    l13Skills.forEach(el => el.addEventListener("change", refreshLucky13));
+    l13Points.forEach(el => el.addEventListener("input", refreshLucky13));
     refreshLucky13();
 
-    // ---------------- SKILL SLOTS ----------------
-    const addBtn = html.find(".skill-add");
-    const removeBtns = html.find(".skill-remove");
+    // ---------------- SKILL SLOTS (Manual Legacy) ----------------
+    const addBtn = root.querySelector(".skill-add");
+    const removeBtns = root.querySelectorAll(".skill-remove");
 
-    addBtn.on("click", ev => {
+    addBtn?.addEventListener("click", async ev => {
       ev.preventDefault();
       const slots = foundry.utils.duplicate(this.actor.system.skills.slots || []);
       slots.push({ key: "", base: 0, wardrobeMod: 0, total: 0 });
-      this.actor.update({ "system.skills.slots": slots });
+      await this.actor.update({ "system.skills.slots": slots });
     });
 
-    removeBtns.on("click", ev => {
-      ev.preventDefault();
-      const index = Number($(ev.currentTarget).closest(".skill-row").data("index"));
-      let slots = foundry.utils.duplicate(this.actor.system.skills.slots || []);
-      if (slots.length <= 3)
-        return ui.notifications.warn("Minimum 3 skills required.");
-      slots.splice(index, 1);
-      this.actor.update({ "system.skills.slots": slots });
-    });
+    removeBtns.forEach(btn =>
+      btn.addEventListener("click", async ev => {
+        ev.preventDefault();
+        const row = ev.currentTarget.closest(".skill-row");
+        const index = Number(row?.dataset?.index);
+        let slots = foundry.utils.duplicate(this.actor.system.skills.slots || []);
+        if (slots.length <= 3)
+          return ui.notifications.warn("Minimum 3 skills required.");
+        slots.splice(index, 1);
+        await this.actor.update({ "system.skills.slots": slots });
+      })
+    );
 
-    // ---------------- SKILL TOTALS (Tier 2) ----------------
-    const baseInputs = html.find('input[name^="system.skills.slots"][name$=".base"]');
-    const modInputs  = html.find('input[name^="system.skills.slots"][name$=".wardrobeMod"]');
+    // ---------------- INLINE SKILL TOTALS (Tier-1 convenience) ----------------
+    const baseInputs = root.querySelectorAll('input[name^="system.skills.slots"][name$=".base"]');
+    const modInputs = root.querySelectorAll('input[name^="system.skills.slots"][name$=".wardrobeMod"]');
 
-    function recalcSkillTotals() {
+    const recalcSkillTotals = async () => {
       const slots = foundry.utils.duplicate(this.actor.system.skills.slots || []);
-      slots.forEach(s => {
-        s.total = Number(s.base) + Number(s.wardrobeMod);
-      });
-      this.actor.update({ "system.skills.slots": slots });
-    }
+      slots.forEach(s => (s.total = Number(s.base) + Number(s.wardrobeMod)));
+      await this.actor.update({ "system.skills.slots": slots });
+    };
 
-    baseInputs.on("input", recalcSkillTotals.bind(this));
-    modInputs.on("input", recalcSkillTotals.bind(this));
+    baseInputs.forEach(el => el.addEventListener("input", recalcSkillTotals));
+    modInputs.forEach(el => el.addEventListener("input", recalcSkillTotals));
+
+    console.debug(`✅ Collapse | Actor listeners bound for ${this.actor.name}`);
   }
 }

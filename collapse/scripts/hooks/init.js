@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// Collapse | Initialization Hook (Foundry V13 Stable)
+// Collapse | Initialization Hook (Foundry V13 Build 350)
 // -----------------------------------------------------------------------------
 
 import { CollapseActor } from "../models/collapse-actor.js";
@@ -7,8 +7,30 @@ import { CollapseItem } from "../models/collapse-item.js";
 import { CollapseActorSheet } from "../apps/sheets/collapse-actor-sheet.js";
 import { CollapseItemSheet } from "../apps/sheets/collapse-item-sheet.js";
 
+// Tiered system imports
+import { registerSkillsTier1 } from "../systems/skills/skills.js";
+import { registerSkillHooks } from "../systems/skills/skills-reactive.js";
+
 Hooks.once("init", async function () {
-  console.group("🧠 Collapse | System Initialization (v13)");
+  console.group("🧠 Collapse | System Initialization (v13.350)");
+
+  // ---------------------------------------------------------------------------
+  // Preload Handlebars Templates (DnD5e-style)
+  // ---------------------------------------------------------------------------
+  const collapseTemplates = [
+    "systems/collapse/templates/actor/actor-sheet.hbs",
+    "systems/collapse/templates/partials/skills.hbs",
+    "systems/collapse/templates/partials/wardrobe.hbs",
+    "systems/collapse/templates/partials/derived.hbs",
+    "systems/collapse/templates/partials/vip.hbs"
+  ];
+
+  try {
+    await loadTemplates(collapseTemplates);
+    console.log(`✅ Collapse | Templates preloaded: ${collapseTemplates.length}`);
+  } catch (err) {
+    console.error("❌ Collapse | Template preload failed:", err);
+  }
 
   // ---------------------------------------------------------------------------
   // Register Document Classes
@@ -17,7 +39,7 @@ Hooks.once("init", async function () {
   CONFIG.Item.documentClass = CollapseItem;
 
   // ---------------------------------------------------------------------------
-  // Resolve Actor Collection (Foundry v13-safe)
+  // Resolve Actor / Item Collections (Foundry v13-safe)
   // ---------------------------------------------------------------------------
   const ActorsCls = foundry.documents?.collections?.Actors ?? game.actors?.constructor;
   const ItemsCls  = foundry.documents?.collections?.Items ?? game.items?.constructor;
@@ -72,6 +94,17 @@ Hooks.once("init", async function () {
     default: "collapse"
   });
 
+  // ---------------------------------------------------------------------------
+  // Register Tiered Systems
+  // ---------------------------------------------------------------------------
+  try {
+    registerSkillsTier1(); // Tier 1 – Track/UI
+    registerSkillHooks();  // Tier 2 – Reactive recalculation
+    console.log("✅ Collapse | Skills subsystem registered (Tier 1 + 2).");
+  } catch (err) {
+    console.error("❌ Collapse | Skill registration failed:", err);
+  }
+
   console.groupEnd();
   console.log("✅ Collapse | Initialization complete.");
 });
@@ -81,6 +114,6 @@ Hooks.once("init", async function () {
 // -----------------------------------------------------------------------------
 Hooks.once("ready", async function () {
   console.group("🧩 Collapse | Ready Hook");
-  console.log(`✅ Collapse system ready on Foundry v${game.version}`);
+  console.log(`✅ Collapse system ready on Foundry V${game.version}`);
   console.groupEnd();
 });
