@@ -1,0 +1,61 @@
+{
+  "id": "collapse",
+  "title": "Collapse",
+  "description": "A semi-automated, analog-futurist TTRPG for Foundry VTT. Foundry tracks, calculates, and records — players and GMs decide and interpret.",
+  "version": "0.1.2",
+
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13",
+    "maximum": "13"
+  },
+
+  "authors": [
+    {
+      "name": "Sho Irikawa",
+      "url": "https://github.com/sho-irikawa"
+    }
+  ],
+
+  "esmodules": [
+    "scripts/collapse.js"
+  ],
+
+  "styles": [
+    "styles/collapse.css"
+  ],
+
+  "packs": [],
+
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
+
+  "initiative": "1d12 + @system.derived.initiative",
+
+  "system": {
+    "templates": {
+      "Actor": {
+        "types": ["character", "npc"]
+      },
+      "Item": {
+        "types": ["gear", "wardrobe", "engram", "role", "ca"]
+      }
+    }
+  },
+
+  "flags": {},
+  "socket": true,
+
+  "manifest": "",
+  "download": ""
+}

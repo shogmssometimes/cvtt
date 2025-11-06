@@ -1,0 +1,99 @@
+{
+  "Actor": {
+    "types": ["character", "npc"],
+    "character": {
+      "vip": {
+        "vigor": 0,
+        "inference": 0,
+        "personality": 0
+      },
+
+      "skills": {
+        "master": {
+          "athletics":     { "label": "Athletics",     "domain": "vigor" },
+          "strength":      { "label": "Strength",      "domain": "vigor" },
+          "stealth":       { "label": "Stealth",       "domain": "vigor" },
+          "thief":         { "label": "Thief",         "domain": "vigor" },
+          "vehicle":       { "label": "Vehicle",       "domain": "vigor" },
+          "tech":          { "label": "Tech",          "domain": "inference" },
+          "occult":        { "label": "Occult",        "domain": "inference" },
+          "medicine":      { "label": "Medicine",      "domain": "inference" },
+          "investigation": { "label": "Investigation", "domain": "inference" },
+          "nature":        { "label": "Nature",        "domain": "inference" },
+          "persuasion":    { "label": "Persuasion",    "domain": "personality" },
+          "vibe":          { "label": "Vibe",          "domain": "personality" },
+          "religion":      { "label": "Religion",      "domain": "personality" },
+          "performance":   { "label": "Performance",   "domain": "personality" },
+          "resistance":    { "label": "Resistance",    "domain": "personality" }
+        },
+        "slots": [
+          { "key": "", "base": 0, "wardrobeMod": 0, "total": 0 },
+          { "key": "", "base": 0, "wardrobeMod": 0, "total": 0 },
+          { "key": "", "base": 0, "wardrobeMod": 0, "total": 0 }
+        ]
+      },
+
+      "derived": {
+        "life": 0,
+        "initiative": 0,
+        "capacity": 0,
+        "handDraw": 5
+      },
+
+      "role": "",
+      "lifestyle": "Standard",
+      "ante": 0,
+
+      "wardrobe": [
+        { "name": "", "tag": "", "quality": "standard" },
+        { "name": "", "tag": "", "quality": "standard" },
+        { "name": "", "tag": "", "quality": "standard" }
+      ],
+
+      "inventory": [],
+      "wallet": { "cc": 0 },
+
+      "lucky13": {
+        "max": 13,
+        "remaining": 13,
+        "allocations": [
+          { "skill": "", "points": 0 },
+          { "skill": "", "points": 0 },
+          { "skill": "", "points": 0 },
+          { "skill": "", "points": 0 },
+          { "skill": "", "points": 0 },
+          { "skill": "", "points": 0 }
+        ]
+      },
+
+      "engrams": { "deck": [], "hand": [], "nulls": [] },
+
+      "ca": {
+        "name": "",
+        "rangeProfile": { "MR": 0, "CR": -2, "FR": -4 },
+        "durability": 6,
+        "mods": {},
+        "disabled": false
+      },
+
+      "bio": {
+        "card1": { "race": "", "age": "", "lifestyle": "" },
+        "card2": { "languages": "", "features": "" },
+        "card3": { "alliances": "" },
+        "card4": { "enemies": "" },
+        "notes": ""
+      },
+
+      "xp": 0
+    }
+  },
+
+  "Item": {
+    "types": ["gear", "wardrobe", "engram", "role", "ca"],
+    "gear":      { "quantity": 1, "weight": 0, "mods": {}, "type": "", "rarity": "", "value": 0 },
+    "wardrobe":  { "tag": "", "quality": "standard", "slots": 0, "mods": {} },
+    "engram":    { "category": "base", "effect": "", "cost": 0, "rarity": "common", "value": 0 },
+    "role":      { "key": "", "title": "", "description": "" },
+    "ca":        { "name": "", "rangeProfile": { "MR": 0, "CR": -2, "FR": -4 }, "durability": 6, "mods": {}, "disabled": false }
+  }
+}

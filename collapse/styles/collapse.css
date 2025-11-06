@@ -1,0 +1,145 @@
+/* ============================================================================
+   Collapse | Unified Sheet Styles (Foundry V13)
+   Minimal dark theme for early iteration.
+   ============================================================================ */
+
+:root {
+  --c-bg: #111;
+  --c-surface: #1a1a1a;
+  --c-border: #333;
+  --c-border-light: #444;
+  --c-text: #eee;
+  --c-text-dim: #aaa;
+  --c-accent: #ffb347;
+  --c-input: #222;
+}
+
+.collapse-sheet,
+.collapse-actor,
+.collapse-item {
+  font-family: "Orbitron", "Segoe UI", sans-serif;
+  font-size: 14px;
+  color: var(--c-text);
+  background: var(--c-bg);
+  padding: 8px;
+}
+
+/* -------------------- Headers -------------------- */
+h1 input,
+.collapse-item h1 input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--c-border-light);
+  color: #fff;
+  font-size: 1.3em;
+  text-align: center;
+  outline: none;
+}
+
+h2, h3 {
+  margin: 8px 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-accent);
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* -------------------- Layout Helpers -------------------- */
+.flexrow { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.flexcol { display: flex; flex-direction: column; gap: 0.5rem; }
+.grid-2  { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.grid-5  { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; }
+ul, ol   { list-style: none; margin: 0; padding: 0; }
+hr       { border: none; border-bottom: 1px solid var(--c-border); margin: 10px 0; }
+
+/* -------------------- Inputs -------------------- */
+input, select, textarea {
+  background: var(--c-input);
+  color: var(--c-text);
+  border: 1px solid var(--c-border-light);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 13px;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--c-accent);
+  outline: none;
+}
+input[type="number"]::-webkit-inner-spin-button { opacity: 0.3; }
+
+/* -------------------- Tables (skills, range, etc.) -------------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+th {
+  text-align: left;
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-accent);
+  font-weight: 500;
+  padding: 4px;
+}
+td {
+  padding: 4px;
+  border-bottom: 1px solid var(--c-border-light);
+}
+tr:hover { background: rgba(255,179,71,0.05); }
+
+/* -------------------- Utility -------------------- */
+.center        { text-align: center; }
+.center-input  { text-align: center; }
+.role-desc,
+textarea.notes {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 4px;
+  color: #bbb;
+  font-size: 12px;
+  line-height: 1.3em;
+  padding: 4px;
+}
+button {
+  background: var(--c-input);
+  color: var(--c-accent);
+  border: 1px solid var(--c-border-light);
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+button:hover { background: #333; }
+
+/* ---------------------------------------------------------------------- */
+/* Avoid styling .window-app / .window-header to preserve Foundry handles */
+/* ---------------------------------------------------------------------- */
+
+.l13-allocations { list-style:none; margin:0.5em 0; padding:0; }
+.l13-allocations li { display:flex; gap:0.5rem; margin-bottom:4px; }
+.l13-allocations select, .l13-allocations input[type="number"] {
+  flex:1;
+  background:#222; color:#eee;
+  border:1px solid #444;
+  border-radius:4px;
+  padding:2px 4px;
+}
+.l13-remaining[readonly] {
+  background:#111; border:none; width:40px;
+  color:#ffb347; text-align:center;
+  font-weight:bold;
+}
+
+.skill-slots { list-style:none; margin:0.5em 0; padding:0; }
+.skill-row   { display:flex; gap:0.5rem; align-items:center; margin-bottom:4px; }
+.skill-row select,
+.skill-row input { flex:1; min-width:80px; }
+.skill-row button {
+  background:#222; color:#ffb347; border:1px solid #444;
+  border-radius:4px; padding:2px 6px; cursor:pointer;
+}
+.skill-row button:hover { background:#333; }
+.skill-add { margin-top:4px; }

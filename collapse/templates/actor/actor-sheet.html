@@ -1,0 +1,172 @@
+<!-- systems/collapse/templates/actor/actor-sheet.html -->
+<form class="collapse-sheet" autocomplete="off">
+
+  <section class="header flexcol">
+    <h1>
+      <input name="name" type="text" value="{{actor.name}}" placeholder="Character Name"/>
+    </h1>
+
+    <div class="vip flexrow">
+      <div><label>Vigor</label><input type="number" name="system.vip.vigor" value="{{system.vip.vigor}}"/></div>
+      <div><label>Inference</label><input type="number" name="system.vip.inference" value="{{system.vip.inference}}"/></div>
+      <div><label>Personality</label><input type="number" name="system.vip.personality" value="{{system.vip.personality}}"/></div>
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- Derived Stats -->
+  <section class="derived flexrow">
+    <div><label>Life</label><input type="number" name="system.derived.life" value="{{system.derived.life}}"/></div>
+    <div><label>Initiative</label><input type="number" name="system.derived.initiative" value="{{system.derived.initiative}}"/></div>
+    <div><label>Capacity</label><input type="number" name="system.derived.capacity" value="{{system.derived.capacity}}"/></div>
+    <div><label>Hand Draw</label><input type="number" name="system.derived.handDraw" value="{{system.derived.handDraw}}"/></div>
+  </section>
+
+  <hr/>
+
+  <!-- Lucky 13 -->
+ <section class="lucky13 flexcol">
+  <h3>Lucky 13 Allocator</h3>
+  <div class="flexrow">
+    <label>Points Remaining:</label>
+    <input type="number"
+           class="l13-remaining"
+           value="{{system.lucky13.remaining}}"
+           readonly/>
+    <span>/13</span>
+  </div>
+
+  <ol class="l13-allocations">
+    {{#each system.lucky13.allocations as |alloc i|}}
+    <li class="flexrow">
+      <select name="system.lucky13.allocations.{{i}}.skill"
+              class="l13-skill">
+        <option value="">– Choose Skill –</option>
+        {{#each ../system.skills as |skill key|}}
+          <option value="{{key}}"
+            {{#if (eq alloc.skill key)}}selected{{/if}}>
+            {{skill.label}}
+          </option>
+        {{/each}}
+      </select>
+      <input type="number"
+             name="system.lucky13.allocations.{{i}}.points"
+             class="l13-points"
+             value="{{alloc.points}}"
+             min="0" max="13" step="1"/>
+    </li>
+    {{/each}}
+  </ol>
+</section>
+
+  <hr/>
+
+<!-- Skills -->
+<section class="skills flexcol">
+  <h3>Skills</h3>
+  <ol class="skill-slots">
+    {{#each system.skills.slots as |slot i|}}
+    <li class="flexrow skill-row" data-index="{{i}}">
+      <select name="system.skills.slots.{{i}}.key" class="skill-key">
+        <option value="">– Choose Skill –</option>
+        {{#each ../system.skills.master as |skill key|}}
+          <option value="{{key}}" {{#if (eq slot.key key)}}selected{{/if}}>
+            {{skill.label}}
+          </option>
+        {{/each}}
+      </select>
+
+      <input type="number"
+             name="system.skills.slots.{{i}}.base"
+             value="{{slot.base}}"
+             min="0" placeholder="Base"/>
+
+      <input type="number"
+             name="system.skills.slots.{{i}}.wardrobeMod"
+             value="{{slot.wardrobeMod}}"
+             min="0" placeholder="Wardrobe"/>
+
+      <button type="button" class="skill-remove" title="Remove Skill">✕</button>
+    </li>
+    {{/each}}
+  </ol>
+  <button type="button" class="skill-add">＋ Add Skill</button>
+</section>
+
+  <!-- Wardrobe -->
+  <section class="wardrobe flexcol">
+    <h3>Wardrobe</h3>
+    {{#each system.wardrobe as |piece i|}}
+    <div class="flexrow">
+      <input type="text" name="system.wardrobe.{{i}}.name" value="{{piece.name}}" placeholder="Piece Name"/>
+      <input type="text" name="system.wardrobe.{{i}}.tag" value="{{piece.tag}}" placeholder="Tag"/>
+      <input type="text" name="system.wardrobe.{{i}}.quality" value="{{piece.quality}}" placeholder="Quality"/>
+    </div>
+    {{/each}}
+  </section>
+
+  <hr/>
+
+  <!-- Combat Apparatus -->
+  <section class="ca flexcol">
+    <h3>Combat Apparatus</h3>
+    <div class="flexrow">
+      <input type="text" name="system.ca.name" value="{{system.ca.name}}" placeholder="CA Name"/>
+      <input type="text" name="system.ca.rangeProfile.MR" value="{{system.ca.rangeProfile.MR}}" placeholder="MR"/>
+      <input type="text" name="system.ca.rangeProfile.CR" value="{{system.ca.rangeProfile.CR}}" placeholder="CR"/>
+      <input type="text" name="system.ca.rangeProfile.FR" value="{{system.ca.rangeProfile.FR}}" placeholder="FR"/>
+      <input type="number" name="system.ca.durability" value="{{system.ca.durability}}" placeholder="Durability"/>
+      <label>Disabled</label><input type="checkbox" name="system.ca.disabled" {{checked system.ca.disabled}}/>
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- Engram Deck -->
+  <section class="engram flexcol">
+    <h3>Engram Deck</h3>
+    <div class="flexrow">
+      <div><label>Base</label><input type="number" name="system.engram.counts.base" value="{{system.engram.counts.base}}"/></div>
+      <div><label>Mods</label><input type="number" name="system.engram.counts.mods" value="{{system.engram.counts.mods}}"/></div>
+      <div><label>Nulls</label><input type="number" name="system.engram.counts.nulls" value="{{system.engram.counts.nulls}}"/></div>
+      <div><label>Mod Cap</label><input type="number" name="system.engram.modCapacity" value="{{system.engram.modCapacity}}"/></div>
+    </div>
+    <textarea name="system.engram.notes" placeholder="Deck notes, Nulls, etc.">{{system.engram.notes}}</textarea>
+  </section>
+
+  <hr/>
+
+  <!-- Inventory -->
+  <section class="inventory flexcol">
+    <h3>Inventory</h3>
+    <div><label>Wallet (cc)</label><input type="number" name="system.wallet.cc" value="{{system.wallet.cc}}"/></div>
+    {{#each system.inventory as |item i|}}
+    <div class="flexrow">
+      <input type="text" name="system.inventory.{{i}}.name" value="{{item.name}}" placeholder="Item"/>
+      <input type="number" name="system.inventory.{{i}}.weight" value="{{item.weight}}" placeholder="Weight"/>
+      <input type="text" name="system.inventory.{{i}}.notes" value="{{item.notes}}" placeholder="Notes"/>
+    </div>
+    {{/each}}
+  </section>
+
+  <hr/>
+
+  <!-- Bio -->
+  <section class="bio flexcol">
+    <h3>Bio</h3>
+    <div class="grid-2">
+      <div>
+        <label>Race</label><input type="text" name="system.bio.card1.race" value="{{system.bio.card1.race}}"/>
+        <label>Age</label><input type="text" name="system.bio.card1.age" value="{{system.bio.card1.age}}"/>
+        <label>Lifestyle</label><input type="text" name="system.bio.card1.lifestyle" value="{{system.bio.card1.lifestyle}}"/>
+      </div>
+      <div>
+        <label>Alliances</label><input type="text" name="system.bio.card3.alliances" value="{{system.bio.card3.alliances}}"/>
+        <label>Enemies</label><input type="text" name="system.bio.card4.enemies" value="{{system.bio.card4.enemies}}"/>
+      </div>
+    </div>
+    <textarea name="system.bio.notes" placeholder="Notes, appearance, traits, etc.">{{system.bio.notes}}</textarea>
+  </section>
+
+</form>

@@ -1,0 +1,114 @@
+<!-- systems/collapse/templates/item-sheet.hbs -->
+<form class="collapse-item" autocomplete="off">
+  <!-- =================== HEADER =================== -->
+  <header class="sheet-header flexrow">
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" height="64" width="64" />
+    <div class="header-details flexcol">
+      <h1>
+        <input name="name" type="text" value="{{item.name}}" placeholder="Item Name" />
+      </h1>
+      <p class="item-type">{{localize (concat "TYPES.Item." itemType)}}</p>
+    </div>
+  </header>
+
+  <section class="sheet-body">
+    <!-- =================== WARDROBE =================== -->
+    {{#if (eq itemType "wardrobe")}}
+      <h2>Wardrobe</h2>
+      <ul>
+        <li>
+          <label>Quality:</label>
+          <input type="text" name="system.quality" value="{{system.quality}}" />
+        </li>
+        <li>
+          <label>Tag:</label>
+          <input type="text" name="system.tag" value="{{system.tag}}" />
+        </li>
+        <li>
+          <label>Slots:</label>
+          <input type="number" name="system.slots" value="{{system.slots}}" step="1" />
+        </li>
+      </ul>
+    {{/if}}
+
+    <!-- =================== COMBAT APPARATUS =================== -->
+    {{#if (eq itemType "ca")}}
+      <h2>Combat Apparatus</h2>
+      <ul>
+        <li>
+          <label>Durability:</label>
+          <select name="system.durability">
+            <option value="d4"  {{#if (eq system.durability "d4")}}selected{{/if}}>d4</option>
+            <option value="d6"  {{#if (eq system.durability "d6")}}selected{{/if}}>d6</option>
+            <option value="d8"  {{#if (eq system.durability "d8")}}selected{{/if}}>d8</option>
+            <option value="d10" {{#if (eq system.durability "d10")}}selected{{/if}}>d10</option>
+            <option value="d12" {{#if (eq system.durability "d12")}}selected{{/if}}>d12</option>
+            <option value="d20" {{#if (eq system.durability "d20")}}selected{{/if}}>d20</option>
+          </select>
+          <button type="button" class="roll-durability" title="Roll Durability">🎲 Roll</button>
+        </li>
+        <li>
+          <label>Disabled:</label>
+          <input type="checkbox" name="system.disabled" {{checked system.disabled}} />
+        </li>
+      </ul>
+    {{/if}}
+
+    <!-- =================== GEAR =================== -->
+    {{#if (eq itemType "gear")}}
+      <h2>Gear</h2>
+      <ul>
+        <li>
+          <label>Quantity:</label>
+          <input type="number" name="system.quantity" value="{{system.quantity}}" step="1" />
+        </li>
+        <li>
+          <label>Weight:</label>
+          <input type="number" name="system.weight" value="{{system.weight}}" step="0.1" />
+        </li>
+        <li>
+          <label>Value (CC):</label>
+          <input type="number" name="system.value" value="{{system.value}}" step="1" />
+        </li>
+      </ul>
+    {{/if}}
+
+    <!-- =================== ENGRAM =================== -->
+    {{#if (eq itemType "engram")}}
+      <h2>Engram</h2>
+      <ul>
+        <li>
+          <label>Category:</label>
+          <input type="text" name="system.category" value="{{system.category}}" />
+        </li>
+        <li>
+          <label>Effect:</label>
+          <textarea name="system.effect">{{system.effect}}</textarea>
+        </li>
+        <li>
+          <label>Cost:</label>
+          <input type="number" name="system.cost" value="{{system.cost}}" step="1" />
+        </li>
+      </ul>
+    {{/if}}
+
+    <!-- =================== ROLE =================== -->
+    {{#if (eq itemType "role")}}
+      <h2>Role</h2>
+      <ul>
+        <li>
+          <label>Key:</label>
+          <input type="text" name="system.key" value="{{system.key}}" />
+        </li>
+        <li>
+          <label>Title:</label>
+          <input type="text" name="system.title" value="{{system.title}}" />
+        </li>
+      </ul>
+    {{/if}}
+
+    <!-- =================== DESCRIPTION =================== -->
+    <h2>Description</h2>
+    {{editor system.description target="system.description" button=true owner=owner editable=editable}}
+  </section>
+</form>
