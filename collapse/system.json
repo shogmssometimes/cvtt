@@ -17,11 +17,11 @@
     }
   ],
 
-"esmodules": [
-  "scripts/hooks/init.js",
-  "scripts/systems/skills/skills.js",
-  "scripts/systems/skills/skills-reactive.js"
-],
+  "esmodules": [
+    "scripts/hooks/init.js",
+    "scripts/skills/skills.js",
+    "scripts/skills/skills-reactive.js"
+  ],
 
   "styles": [
     "styles/collapse.css"
@@ -44,20 +44,10 @@
 
   "initiative": "1d6 + @system.derived.initiative",
 
-  "system": {
-    "templates": {
-      "Actor": {
-        "types": ["character", "npc"]
-      },
-      "Item": {
-        "types": ["gear", "wardrobe", "engram", "role", "ca"]
-      }
-    }
-  },
+  "templateVersion": 1,
+  "manifest": "",
+  "download": "",
 
   "flags": {},
-  "socket": true,
-
-  "manifest": "",
-  "download": ""
+  "socket": true
 }

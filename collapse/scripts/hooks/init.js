@@ -7,9 +7,9 @@ import { CollapseItem } from "../models/collapse-item.js";
 import { CollapseActorSheet } from "../apps/sheets/collapse-actor-sheet.js";
 import { CollapseItemSheet } from "../apps/sheets/collapse-item-sheet.js";
 
-// Tiered system imports
-import { registerSkillsTier1 } from "../systems/skills/skills.js";
-import { registerSkillHooks } from "../systems/skills/skills-reactive.js";
+// Tiered system imports (FIXED PATHS)
+import { registerSkillsTier1 } from "../skills/skills.js";
+import { registerSkillHooks } from "../skills/skills-reactive.js";
 
 Hooks.once("init", async function () {
   console.group("🧠 Collapse | System Initialization (v13.350)");
